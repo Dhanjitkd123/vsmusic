@@ -169,7 +169,8 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
                         position: absolute;
                         left: 50%;
                         bottom: 0;
-                        transform: translateX(-50%);
+                        transform: translateX(-50%) scale(var(--scene-scale, 1));
+                        transform-origin: center bottom;
                         width: 300px;
                         height: 320px;
                         z-index: 2;
@@ -183,7 +184,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
 
                     #shadow-base {
                         left: -10px;
-                        bottom: 129.5px;
+                        bottom: 129.213px;
                         width: 96px;
                         height: 44px;
                         z-index: 1;
@@ -215,7 +216,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
                     }
 
                     #shadow-right-arm {
-                        left: 99.37px;
+                        left: 99.28px;
                         bottom: 150.7px;
                         width: 14.63px;
                         height: 57.8px;
@@ -333,7 +334,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
                     }
 
                     .mc-speech-hint {
-                        position: fixed;
+                        position: absolute;
                         left: calc(50% + 85px);
                         bottom: 43px;
                         transform: translateX(-50%);
@@ -367,9 +368,13 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
                     }
 
                     .bottom-hud {
-                        position: relative;
+                        position: absolute;
+                        left: 50%;
+                        bottom: 0;
+                        transform: translateX(-50%) scale(var(--scene-scale, 1));
+                        transform-origin: center bottom;
                         z-index: 12;
-                        width: 100%;
+                        width: 300px;
                         padding: 0 4px 6px 4px;
                         display: flex;
                         flex-direction: column;
@@ -840,8 +845,8 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
                 </style>
             </head>
             <body>
-                <div class="viewport">
-                    <img src="${assets.spaceBg}" class="space-bg" alt="">
+                <div class="viewport" id="viewport">
+                    <img src="${assets.spaceBg}" class="space-bg" id="space-bg" alt="">
 
                     <div class="hud-status" id="hud-status">
                         <div class="hud-title" id="hud-title">Right-click hotbar to search</div>
@@ -864,33 +869,34 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
                     </div>
 
                     <div id="mc-hover-box" class="mc-achievement-hover"></div>
-                    <div id="mc-first-rightclick-hint" class="mc-speech-hint">
-                        <svg class="mc-speech-hint-bg" viewBox="0 0 62 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                            <path fill="#333333" fill-opacity="0.55" d="
-                                M0 4 H58 V20 H57 V21 H56 V23
-                                H25 V25 H24 V26 H23 V27 H22 V28 H21 V29 H17 V26 H18 V23
-                                H3 V22 H2 V21 H1 V20 H0 Z
-                            "/>
-                            <path fill="#000000" d="
-                                M5 0 H58 V1 H59 V2 H60 V3 H61 V19 H60 V20 H59 V21 H58 V22
-                                H27 V24 H26 V25 H25 V26 H24 V27 H23 V28 H19 V25 H20 V22
-                                H5 V21 H4 V20 H3 V19 H2 V3 H3 V2 H4 V1 H5 Z
-                            "/>
-                            <path fill="#555555" d="
-                                M5 1 H58 V2 H59 V3 H60 V19 H59 V20 H58 V21
-                                H26 V24 H25 V25 H24 V26 H23 V27 H20 V25 H21 V21
-                                H5 V20 H4 V19 H3 V3 H4 V2 H5 Z
-                            "/>
-                            <path fill="#212121" d="
-                                M5 2 H58 V3 H59 V19 H58 V20
-                                H25 V24 H24 V25 H23 V26 H21 V25 H22 V20
-                                H5 V19 H4 V3 H5 Z
-                            "/>
-                        </svg>
-                        <span class="mc-speech-hint-text">Right-click</span>
-                    </div>
 
                     <div class="bottom-hud">
+                        <div id="mc-first-rightclick-hint" class="mc-speech-hint">
+                            <svg class="mc-speech-hint-bg" viewBox="0 0 62 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                                <path fill="#333333" fill-opacity="0.55" d="
+                                    M0 4 H58 V20 H57 V21 H56 V23
+                                    H25 V25 H24 V26 H23 V27 H22 V28 H21 V29 H17 V26 H18 V23
+                                    H3 V22 H2 V21 H1 V20 H0 Z
+                                "/>
+                                <path fill="#000000" d="
+                                    M5 0 H58 V1 H59 V2 H60 V3 H61 V19 H60 V20 H59 V21 H58 V22
+                                    H27 V24 H26 V25 H25 V26 H24 V27 H23 V28 H19 V25 H20 V22
+                                    H5 V21 H4 V20 H3 V19 H2 V3 H3 V2 H4 V1 H5 Z
+                                "/>
+                                <path fill="#555555" d="
+                                    M5 1 H58 V2 H59 V3 H60 V19 H59 V20 H58 V21
+                                    H26 V24 H25 V25 H24 V26 H23 V27 H20 V25 H21 V21
+                                    H5 V20 H4 V19 H3 V3 H4 V2 H5 Z
+                                "/>
+                                <path fill="#212121" d="
+                                    M5 2 H58 V3 H59 V19 H58 V20
+                                    H25 V24 H24 V25 H23 V26 H21 V25 H22 V20
+                                    H5 V19 H4 V3 H5 Z
+                                "/>
+                            </svg>
+                            <span class="mc-speech-hint-text">Right-click</span>
+                        </div>
+
                         <div class="expbar-wrapper" id="expbar-wrapper">
                             <div class="expbar-track">
                                 <img src="${assets.expbarBg}" class="expbar-bg" alt="">
@@ -953,6 +959,31 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
 
                 <script>
                     const vscode = acquireVsCodeApi();
+
+                    const viewportEl = document.getElementById('viewport');
+                    const spaceBgEl = document.getElementById('space-bg');
+                    const BASE_BG_HEIGHT = 770;
+
+                    function syncSceneWithBg() {
+                        const natW = spaceBgEl.naturalWidth;
+                        const natH = spaceBgEl.naturalHeight;
+                        const vpW = viewportEl.clientWidth;
+                        const vpH = viewportEl.clientHeight;
+                        if (!natW || !natH || !vpW || !vpH) {
+                            return;
+                        }
+                        const coverScale = Math.max(vpW / natW, vpH / natH);
+                        const bgRenderedHeight = natH * coverScale;
+                        const sceneScale = bgRenderedHeight / BASE_BG_HEIGHT;
+                        document.documentElement.style.setProperty('--scene-scale', String(sceneScale));
+                    }
+
+                    spaceBgEl.addEventListener('load', syncSceneWithBg);
+                    if (spaceBgEl.complete) {
+                        syncSceneWithBg();
+                    }
+                    new ResizeObserver(syncSceneWithBg).observe(viewportEl);
+                    window.addEventListener('resize', syncSceneWithBg);
 
                     const REPEATER_SPRITES = [
                         "${assets.repeater}",

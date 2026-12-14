@@ -25,4 +25,4 @@ Minecraft-themed YouTube Music player for VS Code.
 
 ## License
 
-Licensed under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE).+
