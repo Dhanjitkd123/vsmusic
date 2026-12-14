@@ -1,0 +1,83 @@
+{
+  "name": "vsmusic",
+  "displayName": "VSmusic",
+  "description": "Minecraft-themed YouTube Music player for VS Code.",
+  "publisher": "Dhanjitkd123",
+  "version": "0.0.1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dhanjitkd123/vsmusic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Dhanjitkd123/vsmusic/issues"
+  },
+  "homepage": "https://github.com/Dhanjitkd123/vsmusic#readme",
+  "keywords": [
+    "music",
+    "youtube-music",
+    "minecraft",
+    "audio",
+    "player"
+  ],
+  "engines": {
+    "vscode": "^1.140.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vsmusic.reload",
+        "title": "Reload VSmusic",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vsmusic-container",
+          "title": "VSmusic",
+          "icon": "$(play-circle)"
+        }
+      ]
+    },
+    "views": {
+      "vsmusic-container": [
+        {
+          "type": "webview",
+          "id": "vsmusic.playerView",
+          "name": "",
+          "icon": "$(play-circle)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "vsmusic.reload",
+          "when": "view == vsmusic.playerView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "24.x",
+    "@types/vscode": "^1.140.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@distube/ytdl-core": "^5.2.0",
+    "ffmpeg-static": "^5.3.0",
+    "fluent-ffmpeg": "^2.1.3",
+    "ytmusic-api": "^5.3.1"
+  }
+}
